@@ -1,0 +1,44 @@
+@charset "UTF-8";
+/* a) Todo el documento (Reset básico) */
+*{
+    margin: 100;
+    padding: 0;
+}
+
+/* b) Cuerpo */
+body {
+    font: 16px Georgia, serif;
+    background: #eee;
+    border: 1px solid #999;
+    padding: 1%;
+    margin-bottom: 1px;
+    color: black;
+}
+
+/* c) Cabecera, barra de navegación y sección de contenido 
+   Nota: Agrupo los selectores separados por comas para aplicar el mismo estilo a todos.
+*/
+header, nav, section {
+    background: #eee;
+    border: 1px solid #999;
+    padding: 1%;
+    margin-bottom: 1px;
+    color: black;
+}
+
+/* d) Pie de página */
+footer {
+    background: #ccc;
+    text-align: center;
+    /* Añado un padding extra para que se vea mejor, aunque la imagen no lo pide explícitamente */
+    padding: 10px; 
+}
+
+/* e) Cada entrada de la barra de navegación */
+nav {
+    /* Esto añade 10px de margen a la derecha de cada elemento del menú */
+    margin: 0px 10px 0px 0px;
+    /* Para que el margen funcione bien, asegúrate de que los elementos sean inline-block o flex, 
+       como vimos en el ejemplo anterior */
+    display: inline-block; 
+}

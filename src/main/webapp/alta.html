@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" type="text/css" href="estilos.css">
+<script type="text/javascript">
+        function validar() {
+            var numero, letra, letras, formato;
+            letras = 'TRWAGMYFPDXBNJZSQVHLCKET';
+            formato = /^\d{8}[a-zA-Z]$/;
+            
+            // OJO: Aquí 'formulario' es el name del <form> y 'dni' es el name del input
+            dni = document.forms["formulario"]["dni"].value;
+            
+            if (formato.test(dni)) {
+                numero = dni.substr(0, dni.length - 1);
+                letra = dni.substr(dni.length - 1, 1);
+                
+                // Conversión necesaria para asegurar que coincida con la cadena 'letras' que está en mayúsculas
+                // (Aunque la imagen no lo pone explícito, es buena práctica, pero seguiré la lógica de tu imagen)
+                numero = numero % 23;
+                letraCalculada = letras.substring(numero, numero + 1);
+                
+                // Nota: He añadido .toUpperCase() para evitar errores si el usuario escribe minúsculas,
+                // ya que la cadena de comparación está en mayúsculas.
+                if (letraCalculada != letra.toUpperCase()) {
+                    alert("Letra errónea");
+                    return false;
+                } else {
+                    return true;
+                }
+            } else {
+                alert("Formato erróneo");
+                return false;
+            }
+        }
+</script>
+</head>
+<body>
+<table>
+<tr>
+    <td><img src="imagenes/logo.png"></td>
+    <td><h1>Gestión hospitalaria</h1></td>
+</tr>
+</table>
+<nav>
+    <a href="index.html">Inicio</a>
+    <a href="alta.html">Alta</a>
+    <a href="baja.html">Baja</a>
+    <a href="consulta.html">Consulta</a>
+</nav>
+<h2>Alta</h2>
+<form name="formulario" action="alta" method="POST" onsubmit="return validar()">
+            
+            <table>
+                <tr>
+                    <td>Nombre:</td>
+                    <td><input type="text" name="nombre"></td>
+                </tr>
+                <tr>
+                    <td>Apellidos:</td>
+                    <td><input type="text" name="apellidos"></td>
+                </tr>
+                <tr>
+                    <td>DNI:</td>
+                    <td><input type="text" name="dni"></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><input type="submit" value="submit"></td>
+                </tr>
+            </table>
+
+</form>
+<br><br>
+<footer>
+    <h3>Contacto</h3>
+    
+    <address>
+      <p>Miguel Jaime Colomo Fernández</p>
+      <p>Email: <a href="mailto:mj.colomo@alumnos.upm.es">mj.colomo@alumnos.upm.es</a></p>
+    </address>
+</footer>
+</body>
+</html>
